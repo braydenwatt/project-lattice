@@ -1,0 +1,28 @@
+[package]
+name = "strata"
+version = "0.2.0"
+description = "Strata desktop launcher shell"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+anyhow = "1"
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-core-graphics = "0.3"
+objc2-quartz-core = "0.3"
+pollster = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "form", "json", "native-tls"] }
+sha1 = "0.10"
+regex = "1"
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+objc2-core-foundation = "0.3"
+strata-native-renderer = { path = "../experiments/native-renderer", default-features = false }

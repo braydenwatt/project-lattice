@@ -1,0 +1,151 @@
+/* The review build can pair each lighting treatment with each mask independently. */
+.shell[data-ui="clear"] {
+  --cinematic-mask:
+    linear-gradient(90deg, #040508f5 0%, #040508b8 15%, #04050828 37%, transparent 54%),
+    linear-gradient(0deg, #040509fa 0%, #040509b5 13%, transparent 48%),
+    linear-gradient(180deg, #05060b35, transparent 13%);
+}
+.shell[data-ui="amber"] {
+  --cinematic-mask:
+    radial-gradient(ellipse 69% 96% at -10% 67%, #050609 14%, #050609df 39%, #0506095c 68%, transparent 100%),
+    linear-gradient(0deg, #050609fa 0%, #050609b3 15%, #05060936 32%, transparent 51%),
+    linear-gradient(90deg, #050609d9, #05060958 17%, transparent 45%),
+    linear-gradient(180deg, #05060945, transparent 15%);
+}
+.shell[data-ui="blue"] {
+  --cinematic-mask:
+    radial-gradient(ellipse 73% 107% at 73% 23%, transparent 30%, #0305091a 54%, #030509c9 90%, #030509fa 100%),
+    linear-gradient(0deg, #030508fb, #030508a1 23%, transparent 59%),
+    linear-gradient(90deg, #030508f7 0%, #03050887 20%, transparent 54%);
+}
+
+.shell:not([data-ui="baseline"]) {
+  --muted: #bbbcc1;
+  --line: rgb(255 255 255 / 0.13);
+  color: #f7f7f9;
+}
+.shell:not([data-ui="baseline"]) .color-wash {
+  background: var(--cinematic-mask);
+  transition-duration: 480ms;
+}
+.shell[data-ui]:not([data-ui="baseline"])[data-reduce-motion="true"] .color-wash { transition: none; }
+.shell:not([data-ui="baseline"]) .sidebar {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.shell:not([data-ui="baseline"]) .brand svg { filter: none; }
+.shell:not([data-ui="baseline"]) .library { border: 0; }
+.shell:not([data-ui="baseline"]) .world-link {
+  width: max-content;
+  min-width: 100%;
+  min-height: 38px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.085);
+  box-shadow: none;
+}
+.shell:not([data-ui="baseline"]) .world-link img { flex: none; height: 26px; }
+.shell:not([data-ui="baseline"]) .library h2 { font-weight: 450; }
+.shell:not([data-ui="baseline"]) .settings-icon { background: none; }
+.shell:not([data-ui="baseline"]) .settings { color: #d8d9de; border-radius: 7px; }
+.shell:not([data-ui="baseline"]) .world-kind {
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  color: #e4e4e8;
+  font-weight: 450;
+}
+.shell:not([data-ui="baseline"]) .world-kind span { color: #b1b2bc; }
+.shell:not([data-ui="baseline"]) h1 { text-shadow: 0 2px 18px #03040766; }
+.shell:not([data-ui="baseline"]) .world-meta { color: #d7d7dc; font-weight: 400; }
+.shell:not([data-ui="baseline"]) .play {
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+  color: #0a0a0c;
+}
+.shell:not([data-ui="baseline"]) .play:hover { background: #e7e7ea; }
+.shell:not([data-ui="baseline"]) .glass-button {
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: #e8e8ec;
+}
+.shell:not([data-ui="baseline"]) .glass-button:not(:disabled):hover { background: rgb(255 255 255 / 0.12); }
+.shell:not([data-ui="baseline"]) .experience .glass-button,
+.shell:not([data-ui="baseline"]) .explore-tools p {
+  background: rgb(5 6 9 / 0.62);
+  backdrop-filter: blur(8px);
+  border-radius: 7px;
+}
+.shell:not([data-ui="baseline"]) .entry-ui .back { min-height: 34px; font-size: 12px; }
+.shell:not([data-ui="baseline"]) .entry-copy {
+  padding: 37px var(--inset) 25px;
+  background: linear-gradient(0deg, #040609ab, transparent);
+  text-align: left;
+}
+.shell:not([data-ui="baseline"]) .entry-copy span { display: none; }
+.shell:not([data-ui="baseline"]) .entry-copy h2 {
+  margin-top: 0;
+  font-size: 14px;
+  font-weight: 560;
+  letter-spacing: 0;
+}
+.shell:not([data-ui="baseline"])[data-mode="ready"] .entry-copy h2 { font-size: 20px; }
+.shell:not([data-ui="baseline"]) .entry-copy p { margin-top: 4px; color: #d7d7dd; }
+.shell:not([data-ui="baseline"]) .media-image {
+  border: 0;
+  border-radius: 7px;
+  background: #15161a;
+  box-shadow: none;
+}
+.shell:not([data-ui="baseline"]) .media-heading h2 { color: #ebebef; }
+@media (prefers-reduced-motion: reduce) {
+  .shell:not([data-ui="baseline"]) .color-wash { transition: none; }
+}
+
+.dialog[data-view="settings"] {
+  color: #f5f5f6;
+  background: #09090b;
+  border-color: #ffffff1c;
+  border-radius: 12px;
+  box-shadow: 0 18px 58px #0009;
+  --muted: #b7b7bf;
+  --line: #ffffff19;
+}
+.dialog[data-view="settings"]::backdrop { background: #0009; backdrop-filter: blur(5px); }
+.dialog[data-view="settings"] .setting strong { font-weight: 550; }
+.dialog[data-view="settings"] .setting small { line-height: 1.35; font-weight: 400; }
+.dialog[data-view="settings"] .setting input { accent-color: #ededf0; }
+.dialog[data-view="settings"] :focus-visible { outline-color: #dedee3; }
+
+.dialog .setting select {
+  max-width: 45%;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #171719;
+  color: inherit;
+  color-scheme: dark;
+  font: inherit;
+}
+.dialog[data-view="launch"] .diagnostics p { overflow-wrap: anywhere; }
+.dialog .setting input.server-address {
+  width: min(180px, 45%);
+  height: auto;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #171719;
+  color: inherit;
+  font: inherit;
+}

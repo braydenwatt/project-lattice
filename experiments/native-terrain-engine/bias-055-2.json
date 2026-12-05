@@ -1,0 +1,92 @@
+{
+  "adapter": "Apple M5",
+  "backend": "Metal",
+  "benchmark_wall_ms": 3005.137709,
+  "camera": "Overview",
+  "cpu_percent_of_one_core": 2.965246808261991,
+  "frame": {
+    "culled_tiles": 52,
+    "draw_calls": 129,
+    "triangles_submitted": 786629,
+    "visible_tiles": 69
+  },
+  "frame_intervals_ms": {
+    "mean": 33.38980196629214,
+    "p50": 33.33575,
+    "p95": 37.541209
+  },
+  "geometry": {
+    "asset": {
+      "decode_ms": 34.813917,
+      "detail_tiles": 121,
+      "flat_cube_triangles": null,
+      "low_tiles": 9,
+      "materials": 377,
+      "pack_ms": 21.335667,
+      "packed_vertices": 2931401,
+      "source_attribute_bytes": 131837190,
+      "source_groups": 2908,
+      "source_vertices": 4546110,
+      "triangle_count": 1515370
+    },
+    "index_bytes": 10071636,
+    "index_u16_tiles": 117,
+    "low_texture_bytes": 18072072,
+    "material_texture_bytes": 8235188,
+    "vertex_bytes": 82079228
+  },
+  "gpu_ms": {
+    "mean": 3.9981439777777794,
+    "p50": 3.7551669999999997,
+    "p95": 7.192875
+  },
+  "gpu_timestamp_available": true,
+  "gpu_timestamp_samples": 90,
+  "grade": "Amber",
+  "msaa": 4,
+  "rss_and_footprint": {
+    "after_device_drop_1500ms": {
+      "cpu_ms": 600.4914166666666,
+      "physical_bytes": 355124160,
+      "resident_bytes": 298647552
+    },
+    "after_release_1500ms": {
+      "cpu_ms": 600.36425,
+      "physical_bytes": 355173312,
+      "resident_bytes": 298696704
+    },
+    "before_device": {
+      "cpu_ms": 7.780916666666666,
+      "physical_bytes": 2032048,
+      "resident_bytes": 9273344
+    },
+    "ready": {
+      "cpu_ms": 498.3275,
+      "physical_bytes": 646595520,
+      "resident_bytes": 390299648
+    },
+    "steady": {
+      "cpu_ms": 593.28475,
+      "physical_bytes": 614925248,
+      "resident_bytes": 298680320
+    }
+  },
+  "size": [
+    1240,
+    710
+  ],
+  "startup_ms": 195.812334,
+  "streaming": {
+    "evictions": 0,
+    "peak_bytes": 92150864,
+    "resident_bytes": 92150864,
+    "uploads": 0,
+    "worst_request_to_upload_ms": 0.0
+  },
+  "submit_cpu_wall_ms": {
+    "mean": 0.511791188888889,
+    "p50": 0.528584,
+    "p95": 0.7297910000000001
+  },
+  "voxel_lod_bytes": 0
+}

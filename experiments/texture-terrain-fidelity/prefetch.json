@@ -1,0 +1,89 @@
+{
+  "budget_bytes": 67108864,
+  "steps": [
+    {
+      "center": [
+        526.0,
+        -283.0
+      ],
+      "evictions": 0,
+      "hits": 0,
+      "misses": 49,
+      "requested": 49,
+      "resident_bytes": 55451868,
+      "wall_ms": 22.729792
+    },
+    {
+      "center": [
+        558.0,
+        -283.0
+      ],
+      "evictions": 0,
+      "hits": 42,
+      "misses": 7,
+      "requested": 49,
+      "resident_bytes": 59782104,
+      "wall_ms": 1.986084
+    },
+    {
+      "center": [
+        590.0,
+        -283.0
+      ],
+      "evictions": 0,
+      "hits": 42,
+      "misses": 7,
+      "requested": 49,
+      "resident_bytes": 65137512,
+      "wall_ms": 2.140709
+    },
+    {
+      "center": [
+        622.0,
+        -283.0
+      ],
+      "evictions": 4,
+      "hits": 42,
+      "misses": 7,
+      "requested": 49,
+      "resident_bytes": 66177204,
+      "wall_ms": 2.7369999999999997
+    },
+    {
+      "center": [
+        590.0,
+        -283.0
+      ],
+      "evictions": 0,
+      "hits": 49,
+      "misses": 0,
+      "requested": 49,
+      "resident_bytes": 66177204,
+      "wall_ms": 0.343167
+    },
+    {
+      "center": [
+        558.0,
+        -283.0
+      ],
+      "evictions": 0,
+      "hits": 49,
+      "misses": 0,
+      "requested": 49,
+      "resident_bytes": 66177204,
+      "wall_ms": 0.156167
+    },
+    {
+      "center": [
+        526.0,
+        -283.0
+      ],
+      "evictions": 5,
+      "hits": 45,
+      "misses": 4,
+      "requested": 49,
+      "resident_bytes": 66791928,
+      "wall_ms": 1.9689170000000003
+    }
+  ]
+}

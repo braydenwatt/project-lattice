@@ -1,0 +1,79 @@
+{
+  "adapter": "Apple M5",
+  "backend": "Metal",
+  "benchmark_wall_ms": 3005.0667080000003,
+  "camera": "Overview",
+  "cpu_percent_of_one_core": 5.382777069009628,
+  "frame": {
+    "culled_tiles": 332,
+    "draw_calls": 343,
+    "triangles_submitted": 3066459,
+    "visible_tiles": 197
+  },
+  "geometry": {
+    "asset": {
+      "decode_ms": 1165.330708,
+      "detail_tiles": 529,
+      "flat_cube_triangles": null,
+      "low_tiles": 9,
+      "materials": 408,
+      "pack_ms": 672.144,
+      "packed_vertices": 15939799,
+      "source_attribute_bytes": 712511730,
+      "source_groups": 10407,
+      "source_vertices": 24569370,
+      "triangle_count": 8189790
+    },
+    "index_bytes": 53666304,
+    "index_u16_tiles": 511,
+    "low_texture_bytes": 18072072,
+    "material_texture_bytes": 8912352,
+    "vertex_bytes": 446314372
+  },
+  "gpu_ms": {
+    "mean": 8.86902125555555,
+    "p50": 8.013125,
+    "p95": 15.680375
+  },
+  "gpu_timestamp_available": true,
+  "gpu_timestamp_samples": 90,
+  "grade": "Amber",
+  "msaa": 4,
+  "rss_and_footprint": {
+    "after_device_drop_1500ms": {
+      "cpu_ms": 3370.679208333333,
+      "physical_bytes": 429983232,
+      "resident_bytes": 828112896
+    },
+    "after_release_1500ms": {
+      "cpu_ms": 3370.4060416666666,
+      "physical_bytes": 430392832,
+      "resident_bytes": 828112896
+    },
+    "before_device": {
+      "cpu_ms": 10.359375,
+      "physical_bytes": 2015640,
+      "resident_bytes": 9338880
+    },
+    "ready": {
+      "cpu_ms": 3190.478583333333,
+      "physical_bytes": 2602109136,
+      "resident_bytes": 1943601152
+    },
+    "steady": {
+      "cpu_ms": 3369.273708333333,
+      "physical_bytes": 1102136832,
+      "resident_bytes": 828080128
+    }
+  },
+  "size": [
+    1240,
+    710
+  ],
+  "startup_ms": 2527.3172910000003,
+  "submit_cpu_wall_ms": {
+    "mean": 11.850085177777778,
+    "p50": 0.74325,
+    "p95": 61.549708
+  }
+}

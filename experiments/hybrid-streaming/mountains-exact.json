@@ -1,0 +1,86 @@
+{
+  "adapter": "Apple M5",
+  "backend": "Metal",
+  "benchmark_wall_ms": 0.0,
+  "camera": "Mountains",
+  "cpu_percent_of_one_core": null,
+  "frame": {
+    "culled_tiles": 401,
+    "draw_calls": 210,
+    "triangles_submitted": 2352569,
+    "visible_tiles": 128
+  },
+  "frame_intervals_ms": null,
+  "geometry": {
+    "asset": {
+      "decode_ms": 120.174083,
+      "detail_tiles": 529,
+      "flat_cube_triangles": null,
+      "low_tiles": 9,
+      "materials": 408,
+      "merge_eligible_quads": null,
+      "merge_strip_seams": null,
+      "pack_ms": 106.64966600000001,
+      "packed_vertices": 15939799,
+      "source_attribute_bytes": 712511730,
+      "source_groups": 10407,
+      "source_vertices": 24569370,
+      "triangle_count": 8189790
+    },
+    "index_bytes": 53666304,
+    "index_u16_tiles": 511,
+    "low_texture_bytes": 18072072,
+    "material_texture_bytes": 8912352,
+    "vertex_bytes": 446314372
+  },
+  "gpu_ms": null,
+  "gpu_timestamp_available": true,
+  "gpu_timestamp_samples": 0,
+  "grade": "Amber",
+  "msaa": 4,
+  "rss_and_footprint": {
+    "after_device_drop_1500ms": {
+      "cpu_ms": 1732.7416249999999,
+      "physical_bytes": 918374152,
+      "resident_bytes": 697565184
+    },
+    "after_release_1500ms": {
+      "cpu_ms": 1732.6701666666665,
+      "physical_bytes": 918374152,
+      "resident_bytes": 697565184
+    },
+    "before_device": {
+      "cpu_ms": 4.672,
+      "physical_bytes": 2015640,
+      "resident_bytes": 9322496
+    },
+    "ready": {
+      "cpu_ms": 1728.9634583333332,
+      "physical_bytes": 1952057120,
+      "resident_bytes": 1051148288
+    },
+    "steady": {
+      "cpu_ms": 1728.9634583333332,
+      "physical_bytes": 1952057120,
+      "resident_bytes": 1051148288
+    }
+  },
+  "size": [
+    1240,
+    710
+  ],
+  "startup_ms": 474.579708,
+  "streaming": {
+    "bytes_uploaded": 0,
+    "evictions": 0,
+    "max_bytes_per_frame": 0,
+    "peak_bytes": 499980676,
+    "resident_bytes": 499980676,
+    "uploads": 0,
+    "worst_ready_to_upload_ms": 0.0,
+    "worst_request_to_upload_ms": 0.0,
+    "worst_worker_ms": 0.0
+  },
+  "submit_cpu_wall_ms": null,
+  "voxel_lod_bytes": 0
+}

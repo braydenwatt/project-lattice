@@ -1,0 +1,5 @@
+/target/
+/run/
+/evidence/*.png
+/evidence/*.trace
+.DS_Store

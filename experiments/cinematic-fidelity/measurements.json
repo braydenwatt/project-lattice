@@ -1,0 +1,108 @@
+{
+  "hardware": "Apple M5",
+  "backend": "Metal",
+  "camera": "Overview",
+  "frames_per_run": 150,
+  "cadence_hz": 30,
+  "resolution": [
+    1240,
+    710
+  ],
+  "msaa": 4,
+  "runs": {
+    "baseline": [
+      {
+        "gpu_frame_p50_ms": 7.0827089999999995,
+        "gpu_frame_p95_ms": 11.016957999999999,
+        "cpu_submission_p50_ms": 0.23633300000000002,
+        "cpu_percent_of_one_core": 1.353667067129456,
+        "startup_ms": 313.470042,
+        "steady_physical_mib": 630.1571884155273,
+        "released_physical_mib": 404.39156341552734,
+        "triangles_submitted": 786629,
+        "gpu_timestamp_samples": 150
+      },
+      {
+        "gpu_frame_p50_ms": 5.153375,
+        "gpu_frame_p95_ms": 7.552041999999999,
+        "cpu_submission_p50_ms": 0.465459,
+        "cpu_percent_of_one_core": 2.3592022239044286,
+        "startup_ms": 417.2325,
+        "steady_physical_mib": 614.2040634155273,
+        "released_physical_mib": 388.43843841552734,
+        "triangles_submitted": 786629,
+        "gpu_timestamp_samples": 150
+      },
+      {
+        "gpu_frame_p50_ms": 6.98475,
+        "gpu_frame_p95_ms": 9.868375,
+        "cpu_submission_p50_ms": 0.354375,
+        "cpu_percent_of_one_core": 2.006061959300638,
+        "startup_ms": 180.06150000000002,
+        "steady_physical_mib": 619.0946884155273,
+        "released_physical_mib": 393.32906341552734,
+        "triangles_submitted": 786629,
+        "gpu_timestamp_samples": 150
+      }
+    ],
+    "amber": [
+      {
+        "gpu_frame_p50_ms": 7.855582999999999,
+        "gpu_frame_p95_ms": 11.377291999999999,
+        "cpu_submission_p50_ms": 0.39916700000000005,
+        "cpu_percent_of_one_core": 2.262545270861947,
+        "startup_ms": 186.077375,
+        "steady_physical_mib": 612.4540405273438,
+        "released_physical_mib": 386.68841552734375,
+        "triangles_submitted": 786629,
+        "gpu_timestamp_samples": 150
+      },
+      {
+        "gpu_frame_p50_ms": 7.0017499999999995,
+        "gpu_frame_p95_ms": 11.130374999999999,
+        "cpu_submission_p50_ms": 0.387042,
+        "cpu_percent_of_one_core": 2.1092359355889942,
+        "startup_ms": 187.84508399999999,
+        "steady_physical_mib": 614.1259155273438,
+        "released_physical_mib": 388.36029052734375,
+        "triangles_submitted": 786629,
+        "gpu_timestamp_samples": 150
+      },
+      {
+        "gpu_frame_p50_ms": 5.360583,
+        "gpu_frame_p95_ms": 9.497083,
+        "cpu_submission_p50_ms": 0.387125,
+        "cpu_percent_of_one_core": 2.10055858117738,
+        "startup_ms": 180.025292,
+        "steady_physical_mib": 614.2978134155273,
+        "released_physical_mib": 388.53218841552734,
+        "triangles_submitted": 786629,
+        "gpu_timestamp_samples": 150
+      }
+    ]
+  },
+  "medians": {
+    "baseline": {
+      "gpu_frame_p50_ms": 6.98475,
+      "gpu_frame_p95_ms": 9.868375,
+      "cpu_submission_p50_ms": 0.354375,
+      "cpu_percent_of_one_core": 2.006061959300638,
+      "startup_ms": 313.470042,
+      "steady_physical_mib": 619.0946884155273,
+      "released_physical_mib": 393.32906341552734,
+      "triangles_submitted": 786629,
+      "gpu_timestamp_samples": 150
+    },
+    "amber": {
+      "gpu_frame_p50_ms": 7.0017499999999995,
+      "gpu_frame_p95_ms": 11.130374999999999,
+      "cpu_submission_p50_ms": 0.387125,
+      "cpu_percent_of_one_core": 2.1092359355889942,
+      "startup_ms": 186.077375,
+      "steady_physical_mib": 614.1259155273438,
+      "released_physical_mib": 388.36029052734375,
+      "triangles_submitted": 786629,
+      "gpu_timestamp_samples": 150
+    }
+  }
+}

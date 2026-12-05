@@ -1,0 +1,156 @@
+component Action inherits Rectangle {
+    in property <string> label;
+    in property <bool> primary;
+    in property <bool> available: true;
+    callback activate();
+    height: 40px;
+    border-radius: 7px;
+    background: primary ? (touch.has-hover ? #dddddf : #ffffff) : (touch.has-hover ? #ffffff24 : #0a0b0d87);
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { if available { root.activate(); } }
+    border-width: focus.has-focus ? 1px : 0px;
+    border-color: primary ? #0a0a0a : #c8c8ce;
+    forward-focus: focus;
+    Text { text: label; color: primary ? #080809 : #eeeeef; opacity: available ? 1 : 0.55; font-size: 13px; font-weight: primary ? 700 : 500; horizontal-alignment: center; vertical-alignment: center; }
+    touch := TouchArea { enabled: available; clicked => { focus.focus(); root.activate(); } }
+    focus := FocusScope { key-pressed(e) => { if available && (e.text == "\n" || e.text == " ") { root.activate(); accept } else { reject } } }
+}
+
+export component Hero inherits Window {
+    title: "Strata Slint Lab";
+    preferred-width: 1240px;
+    preferred-height: 710px;
+    min-width: 800px;
+    min-height: 560px;
+    background: #08090b;
+    default-font-family: "Helvetica Neue";
+    in property <image> terrain;
+    in property <image> artwork;
+    in property <[image]> photos;
+    in property <image> gallery-image;
+    in property <string> gallery-title;
+    in property <string> metadata;
+    in property <string> arrival;
+    in property <string> notice;
+    in property <bool> ready;
+    in-out property <bool> static-art;
+    in-out property <bool> reduced;
+    in-out property <int> mode; // overview, explore, entering, arrival, returning
+    in-out property <int> sheet; // none, settings, gallery
+    callback play();
+    callback explore();
+    callback reset();
+    callback back();
+    callback drag(float, float, bool);
+    callback zoom(float);
+    callback gallery(int);
+    callback step-photo(int);
+    out property <length> scene-width: self.width;
+    out property <length> scene-height: self.height;
+    private property <length> rail: max(150px, root.width * 0.15);
+    private property <length> inset: max(27px, root.width * 0.038);
+    private property <length> bottom: max(30px, root.height * 0.083);
+    private property <bool> overview: mode == 0;
+    forward-focus: keyboard;
+
+    Image { width: 100%; height: 100%; source: artwork; image-fit: cover; }
+    Image { width: 100%; height: 100%; source: terrain; image-fit: fill; visible: ready && !static-art; }
+    Rectangle {
+        opacity: overview ? 1 : 0;
+        animate opacity { duration: reduced ? 0ms : 450ms; }
+        Rectangle { width: 100%; height: 100%; background: @linear-gradient(90deg, #050609ee 0%, #0506099a 18%, #05060929 40%, #05060900 61%); }
+        Rectangle { width: 100%; height: 100%; background: @linear-gradient(0deg, #050609f9 0%, #050609aa 15%, #05060936 34%, #05060900 53%); }
+        Rectangle { x: -parent.width * 0.48; y: parent.height * 0.03; width: parent.width; height: parent.height * 1.55; background: @radial-gradient(circle, #050609b3 1%, #05060952 42%, #05060900 72%); }
+        Rectangle { width: 100%; height: 100%; background: @linear-gradient(180deg, #05060943 0%, #05060900 15%); }
+    }
+    keyboard := FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Escape { if sheet != 0 { sheet = 0; } else { root.back(); } accept }
+            else if mode == 1 && e.text == Key.LeftArrow { root.drag(22, 0, true); accept }
+            else if mode == 1 && e.text == Key.RightArrow { root.drag(-22, 0, true); accept }
+            else if mode == 1 && e.text == Key.UpArrow { root.drag(0, -22, true); accept }
+            else if mode == 1 && e.text == Key.DownArrow { root.drag(0, 22, true); accept }
+            else { reject }
+        }
+    }
+    if mode == 1: TouchArea {
+        property <length> previous-x;
+        property <length> previous-y;
+        property <bool> panning;
+        mouse-cursor: grab;
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down {
+                self.previous-x = self.mouse-x; self.previous-y = self.mouse-y;
+                self.panning = e.button == PointerEventButton.right;
+            } else if e.kind == PointerEventKind.up { self.panning = false; }
+        }
+        moved => {
+            if self.pressed || self.panning {
+                root.drag((self.mouse-x - self.previous-x) / 1px, (self.mouse-y - self.previous-y) / 1px, self.panning);
+                self.previous-x = self.mouse-x; self.previous-y = self.mouse-y;
+            }
+        }
+        scroll-event(e) => { root.zoom(e.delta-y / 1px); accept }
+    }
+    Rectangle {
+        visible: overview;
+        Text { x: 22px; y: 34px; text: "◇   Strata"; color: #f8f8f9; font-size: 24px; font-weight: 700; }
+        Text { x: 23px; y: 101px; text: "YOUR WORLDS"; color: #bbbac2; font-size: 11px; }
+        Rectangle {
+            x: 12px; y: 121px; width: max(rail - 24px, name.preferred-width + 65px); height: 38px;
+            border-radius: 7px; background: #ffffff19;
+            Image { x: 7px; y: 6px; width: 36px; height: 26px; source: artwork; image-fit: cover; }
+            name := Text { x: 53px; width: self.preferred-width; vertical-alignment: center; height: parent.height; text: "Forever World"; font-size: 12px; color: #f7f7f9; font-weight: 680; }
+        }
+        Action { x: 12px; y: parent.height - 56px; width: 92px; label: "⚙  Settings"; activate => { sheet = 1; } }
+        Text { x: rail + inset; y: parent.height - bottom - 162px; text: "◇  Java Edition  ·  Survival"; color: #e4e4e8; font-size: 13px; }
+        Text { x: rail + inset; y: parent.height - bottom - 135px; text: "Forever World"; color: #f8f8fa; font-size: clamp(38px, root.width * 0.05, 68px); font-weight: 700; }
+        Text { x: rail + inset; y: parent.height - bottom - 68px; text: metadata; color: #d7d7dc; font-size: 12px; }
+        Action { x: rail + inset; y: parent.height - bottom - 40px; width: 145px; label: "▶  Play"; primary: true; available: ready && !static-art; activate => { root.play(); } }
+        Action { x: rail + inset + 153px; y: parent.height - bottom - 40px; width: 93px; label: "⊙  Explore"; available: ready && !static-art; activate => { root.explore(); keyboard.focus(); } }
+        Text { x: rail + inset; y: parent.height - bottom + 5px; text: notice; color: #f3d3cb; font-size: 12px; }
+        Rectangle {
+            width: clamp(205px, root.width * 0.267, 363px); x: parent.width - self.width - inset; y: parent.height - bottom - 96px; height: 96px;
+            Text { text: "Recent Screenshots"; color: #eeedef; font-size: 13px; font-weight: 600; }
+            for photo[index] in photos: Rectangle {
+                x: index * parent.width / 3; y: 24px; width: parent.width / 3 - 6px; height: 59px; border-radius: 7px; clip: true;
+                Image { width: 100%; height: 100%; source: photo; image-fit: cover; }
+                TouchArea { clicked => { root.gallery(index); } }
+            }
+        }
+    }
+    if mode != 0 && mode != 4: Rectangle {
+        Action { x: 22px; y: 26px; width: 100px; label: mode == 2 ? "×  Cancel" : "←  Overview"; activate => { root.back(); } }
+        if mode == 1: Action { x: parent.width - 146px; y: parent.height - 58px; width: 124px; label: "Reset camera"; activate => { root.reset(); } }
+        if mode == 1: Text { x: parent.width - 464px; y: parent.height - 43px; text: "Drag to orbit  ·  Right-drag to pan  ·  Scroll to zoom"; color: #ffffff; font-size: 12px; }
+        if mode == 2 || mode == 3: Rectangle {
+            y: parent.height - 95px; height: 95px; background: @linear-gradient(0deg, #000000cb, #00000000);
+            Text { x: inset; y: 51px; text: mode == 2 ? "Entering Forever World" : "Game-ready preview"; font-size: 14px; font-weight: 600; color: #f7f7f9; }
+            if mode == 3: Text { x: inset; y: 73px; text: arrival; font-size: 11px; color: #d7d7dc; }
+        }
+    }
+    if sheet > 0: Rectangle {
+        background: #000000a0;
+        TouchArea { clicked => { sheet = 0; } }
+        Rectangle {
+            width: sheet == 1 ? 438px : min(parent.width - 70px, 820px);
+            height: sheet == 1 ? 210px : parent.height - 80px;
+            x: (parent.width - self.width) / 2; y: (parent.height - self.height) / 2;
+            background: #09090b; border-color: #ffffff22; border-width: 1px; border-radius: 12px;
+            TouchArea {}
+            Text { x: 18px; y: 18px; text: sheet == 1 ? "Settings" : gallery-title; color: #fafafa; font-size: 20px; font-weight: 700; }
+            Action { x: parent.width - 54px; y: 9px; width: 40px; label: "×"; activate => { sheet = 0; } }
+            if sheet == 1: Rectangle {
+                x: 16px; y: 64px; width: parent.width - 32px; height: parent.height - 72px;
+                Action { width: parent.width; label: static-art ? "☑  Static artwork" : "☐  Static artwork"; activate => { static-art = !static-art; } }
+                Text { y: 43px; width: parent.width; text: "Use an in-game screenshot as the background."; horizontal-alignment: center; color: #b7b7bf; font-size: 12px; }
+                Action { y: 67px; width: parent.width; label: reduced ? "☑  Reduce motion" : "☐  Reduce motion"; activate => { reduced = !reduced; } }
+                Text { y: 111px; width: parent.width; text: "Hold the overview still and skip cinematic transitions."; horizontal-alignment: center; color: #b7b7bf; font-size: 12px; }
+            }
+            if sheet == 2: Image { x: 18px; y: 58px; width: parent.width - 36px; height: parent.height - 112px; source: gallery-image; image-fit: contain; }
+            if sheet == 2: Action { x: parent.width / 2 - 76px; y: parent.height - 45px; width: 67px; label: "←"; activate => { root.step-photo(-1); } }
+            if sheet == 2: Action { x: parent.width / 2 + 9px; y: parent.height - 45px; width: 67px; label: "→"; activate => { root.step-photo(1); } }
+        }
+    }
+}

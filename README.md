@@ -1,15 +1,27 @@
 # Strata
 
-Strata is an independent Minecraft: Java Edition launcher in development. The native macOS prototype includes a world library and interactive 3D previews that you can orbit, pan, and zoom. Hybrid terrain streaming loads detailed geometry near the camera while keeping distant terrain visible.
+An independent Minecraft Java Edition launcher in development for macOS. Strata renders a live world preview with Rust and wgpu behind a Tauri desktop interface.
 
-## Development status
+![Strata world overview](docs/screenshots/overview.jpg)
 
-The independent Java launch engine is under development. Microsoft OAuth, Xbox Live authentication, and XSTS authorization succeeded in testing with Strata’s registered app. Minecraft Services access is pending AppID approval, so the end-to-end test has yet to reach ownership verification, profile retrieval, or gameplay.
+- Explore the world with orbit, pan and zoom. Hybrid terrain is the default, with a Cinematic preset for extended detail.
+- Import a Modrinth instance into Strata-managed storage. Start vanilla or Fabric directly with Java, with Quick Play support and a cinematic camera approach during startup.
 
-Windows support is planned.
+![Forever World waterfront in Hybrid mode](docs/screenshots/terrain.jpg)
 
-## Authentication and ownership
+## Development
 
-Strata requires Microsoft sign-in and verification of Minecraft: Java Edition ownership before enabling gameplay in local worlds or on multiplayer servers. Launch is blocked if authentication or ownership verification fails. Strata has no bypass for either check.
+Requires Node.js 24, pnpm 11, Rust stable and the macOS Command Line Tools.
 
-Strata has no affiliation with or endorsement from Mojang or Microsoft.
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Run `pnpm build` to package Strata.app. Live terrain requires a local world export in `public/world/forever/`. Bundled artwork provides a static fallback.
+
+## Launch status
+
+Microsoft, Xbox Live and XSTS sign-in passed. Minecraft Services rejected Strata’s app registration. Independent gameplay and the full cinematic handoff remain unverified. [Launcher setup](docs/independent-launcher.md)
+
+Strata is unaffiliated with Mojang or Microsoft.

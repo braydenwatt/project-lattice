@@ -1,0 +1,15 @@
+[package]
+name = "strata-slint-lab"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+strata-native-renderer = { path = "../native-renderer", default-features = false }
+slint = { version = "=1.12.1", default-features = false, features = ["std", "backend-winit", "renderer-femtovg-wgpu", "unstable-wgpu-24", "accessibility", "compat-1-2", "unstable-winit-030"] }
+wgpu = { version = "=24.0.5", features = ["metal", "dx12", "vulkan-portability"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pollster = "0.4"
+image = { version = "=0.25.10", default-features = false, features = ["jpeg"] }
