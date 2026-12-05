@@ -87,13 +87,14 @@ svg { width: 20px; height: 20px; flex: none; vertical-align: middle; stroke-widt
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 13px 18px;
-  font-size: 23px;
+  gap: 8px;
+  padding: 0 8px 18px;
+  font-size: 18px;
+  line-height: 1.15;
   font-weight: 660;
   letter-spacing: -0.033em;
 }
-.brand svg { width: 28px; height: 28px; filter: drop-shadow(0 0 8px #f1d9fb5a); }
+.brand svg { width: 23px; height: 23px; flex: none; filter: drop-shadow(0 0 8px #f1d9fb5a); }
 .library { border-top: 1px solid rgb(255 255 255 / 0.11); padding-top: 20px; }
 .library h2 {
   margin: 0 11px 11px;

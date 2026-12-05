@@ -43,10 +43,10 @@ impl Account {
 pub fn client_id() -> Result<String> {
     let value = std::env::var("STRATA_MICROSOFT_CLIENT_ID").ok()
         .or_else(|| option_env!("STRATA_MICROSOFT_CLIENT_ID").map(str::to_owned))
-        .context("Strata needs its own Microsoft client ID approved for Minecraft Java access. See the launcher setup guide.")?;
+        .context("Project Lattice needs its own Microsoft client ID approved for Minecraft Java access. See the launcher setup guide.")?;
     ensure!(
         uuid::Uuid::parse_str(&value).is_ok_and(|id| !id.is_nil()),
-        "Strata’s Microsoft client ID is invalid."
+        "Project Lattice’s Microsoft client ID is invalid."
     );
     Ok(value)
 }

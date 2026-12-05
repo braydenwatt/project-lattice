@@ -292,7 +292,7 @@ fn spawn(mut command: Command, args: &[String]) -> Result<Game> {
             .stderr(Stdio::piped())
             .process_group(0)
             .spawn()
-            .context("Strata could not start Java.")?,
+            .context("Project Lattice could not start Java.")?,
     );
     game.0
         .stdin

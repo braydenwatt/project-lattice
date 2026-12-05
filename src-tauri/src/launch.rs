@@ -134,7 +134,7 @@ fn http() -> Result<reqwest::blocking::Client> {
         .connect_timeout(Duration::from_secs(10))
         .https_only(true)
         .redirect(reqwest::redirect::Policy::none())
-        .user_agent("Strata/0.6")
+        .user_agent("Project-Lattice/0.6")
         .build()?)
 }
 
@@ -205,7 +205,7 @@ fn supervise(
         .truncate(false)
         .open(lock_path)?;
     lock.try_lock()
-        .map_err(|_| anyhow::anyhow!("Another Strata Minecraft session is active."))?;
+        .map_err(|_| anyhow::anyhow!("Another Project Lattice Minecraft session is active."))?;
     let diagnostics = root.join("launch.log");
     profile::reject_link(&diagnostics)?;
     job.0.lock().unwrap().status.diagnostics = Some(diagnostics);
@@ -230,7 +230,7 @@ fn supervise(
     };
     job.update(
         Phase::Preparing,
-        "Preparing the Strata-managed Minecraft installation…",
+        "Preparing the Project Lattice-managed Minecraft installation…",
     );
     let source = std::env::var_os("STRATA_MODRINTH_ROOT")
         .map(PathBuf::from)

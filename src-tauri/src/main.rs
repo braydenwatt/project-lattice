@@ -27,5 +27,5 @@ fn main() {
 
     builder
         .run(tauri::generate_context!())
-        .expect("could not start Strata");
+        .expect("could not start Project Lattice");
 }

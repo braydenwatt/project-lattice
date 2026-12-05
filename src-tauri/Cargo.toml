@@ -1,7 +1,7 @@
 [package]
 name = "strata"
 version = "0.2.0"
-description = "Strata desktop launcher shell"
+description = "Project Lattice desktop launcher shell"
 edition = "2021"
 
 [build-dependencies]

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Strata",
+  "productName": "Project Lattice",
   "version": "0.2.0",
   "identifier": "app.strata.launcher",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [{
       "label": "main",
-      "title": "Strata",
+      "title": "Project Lattice",
       "width": 1240,
       "height": 710,
       "minWidth": 800,

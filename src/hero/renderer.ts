@@ -174,7 +174,7 @@ export class LivingRenderer {
       this.invalidate()
     } catch (error) {
       if (this.disposed || this.abort.signal.aborted) return
-      console.error('Strata could not initialize BlueMap', error)
+      console.error('Project Lattice could not initialize BlueMap', error)
       this.fail('The local terrain could not be loaded. Showing Minecraft screenshot artwork.')
     }
   }

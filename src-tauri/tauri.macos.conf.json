@@ -2,7 +2,7 @@
   "app": {
     "windows": [{
       "label": "main",
-      "title": "Strata",
+      "title": "Project Lattice",
       "width": 1240,
       "height": 710,
       "minWidth": 800,

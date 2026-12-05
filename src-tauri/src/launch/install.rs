@@ -169,7 +169,7 @@ impl Installation {
                 (&f.id, &f.main_class)
             });
         let mut substitutions = HashMap::from([
-            ("launcher_name", "Strata".to_owned()),
+            ("launcher_name", "Project Lattice".to_owned()),
             ("launcher_version", "0.6".to_owned()),
             ("classpath", self.classpath.clone()),
             ("classpath_separator", ":".to_owned()),
@@ -843,7 +843,7 @@ fn select_java(
                 }
                 ensure!(
                     !managed.exists(),
-                    "An existing Strata Java runtime needs repair."
+                    "An existing Project Lattice Java runtime needs repair."
                 );
                 fs::create_dir_all(&java_dir)?;
                 let temp = java_dir.join(format!(".java-{}", uuid::Uuid::new_v4()));

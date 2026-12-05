@@ -324,7 +324,7 @@ impl HeroHost {
     }
 
     fn fail(work: &(Mutex<Mailbox>, Condvar), error: anyhow::Error) {
-        eprintln!("Strata native terrain: {error:#}");
+        eprintln!("Project Lattice native terrain: {error:#}");
         let mut slot = work.0.lock().unwrap();
         slot.feedback.fault =
             Some("Live terrain is unavailable. Showing Minecraft screenshot artwork.".into());

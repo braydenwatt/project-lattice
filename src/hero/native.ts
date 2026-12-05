@@ -246,7 +246,7 @@ export class NativeHero {
       }
     }, (error) => {
       if (this.stopped) return
-      console.error('Strata could not present its native terrain', error)
+      console.error('Project Lattice could not present its native terrain', error)
       this.fail('Live terrain is unavailable. Showing Minecraft screenshot artwork.')
     }).finally(() => {
       this.pending = false

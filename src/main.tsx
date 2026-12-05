@@ -152,7 +152,7 @@ function App() {
     const abort = new AbortController()
     loadSnapshot(abort.signal).then(setSnapshot, (error) => {
       if (abort.signal.aborted) return
-      console.error('Strata could not read the local terrain snapshot', error)
+      console.error('Project Lattice could not read the local terrain snapshot', error)
       setStatus('Local terrain is unavailable. Showing Minecraft screenshot artwork.')
     })
     return () => abort.abort()
@@ -189,7 +189,7 @@ function App() {
       engine.current.setEnabled(!latest.current.pause)
     }).catch((error) => {
       if (abort.signal.aborted) return
-      console.error('Strata could not start its native terrain', error)
+      console.error('Project Lattice could not start its native terrain', error)
       setStatus('Live terrain is unavailable. Showing Minecraft screenshot artwork.')
     })
 
@@ -381,7 +381,7 @@ function App() {
           aria-hidden={!overview}
         >
           <aside className="sidebar" aria-label="Library">
-            <div className="brand"><Box aria-hidden="true" /><span>Strata</span></div>
+            <div className="brand"><Box aria-hidden="true" /><span>Project Lattice</span></div>
             <div className="library">
               <h2>Your Worlds</h2>
               <div className="world-link" aria-current="page">

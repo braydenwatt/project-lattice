@@ -43,14 +43,14 @@ pub fn open(root: &Path, modrinth: &Path, job: &Coordinator) -> Result<(Profile,
     }
     ensure!(
         !folder.exists(),
-        "The Strata Forever World folder exists without import metadata."
+        "The Project Lattice Forever World folder exists without import metadata."
     );
     let source = modrinth
         .canonicalize()
         .context("Modrinth’s local profile data was not found for import.")?;
     ensure!(
         !root.starts_with(&source) && !source.starts_with(root),
-        "Strata storage must be separate from the import source."
+        "Project Lattice storage must be separate from the import source."
     );
     let name = std::env::var("STRATA_MODRINTH_PROFILE").unwrap_or_else(|_| "minecraf (1)".into());
     let world =
@@ -107,7 +107,7 @@ pub fn open(root: &Path, modrinth: &Path, job: &Coordinator) -> Result<(Profile,
     let fabric = match *loader {
         "fabric" => Some(loader_version.to_string()),
         "vanilla" => None,
-        _ => anyhow::bail!("Strata can import vanilla and Fabric installations."),
+        _ => anyhow::bail!("Project Lattice can import vanilla and Fabric installations."),
     };
     let profile = Profile {
         version: version.to_string(),
@@ -170,7 +170,7 @@ fn validate(profile: &Profile) -> Result<()> {
 pub fn reject_link(path: &Path) -> Result<()> {
     ensure!(
         !fs::symlink_metadata(path).is_ok_and(|m| m.is_symlink()),
-        "A Strata storage path points outside its directory."
+        "A Project Lattice storage path points outside its directory."
     );
     Ok(())
 }
