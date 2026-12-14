@@ -7,3 +7,7 @@ Use Project Lattice only with accounts, worlds, and files you have permission to
 The review build is intended for vanilla Java Edition. Microsoft device sign-in is available for review. Minecraft Services denied the current AppID, so authenticated gameplay remains unverified. Fabric support is developmental. Patch Lab is a design prototype.
 
 Use project support for questions about Project Lattice. [Project issues](https://github.com/braydenwatt/project-lattice/issues) · [Privacy policy](PRIVACY.md)
+
+## Contact
+
+For support and questions about these terms, email [projectlattice@outlook.com](mailto:projectlattice@outlook.com).
